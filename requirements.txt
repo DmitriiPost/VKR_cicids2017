@@ -2,3 +2,5 @@ numpy>=1.26
 pandas>=2.0
 scikit-learn>=1.3
 pyarrow>=14.0
+scipy>=1.10          # SCN (scn_core.py)
+matplotlib>=3.7      # необязательно: график кривых в 12_summarize_scn.py
