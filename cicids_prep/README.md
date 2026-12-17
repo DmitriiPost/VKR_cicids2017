@@ -79,6 +79,10 @@ python 10_summarize_ports.py --checks data/processed/checks
 | `09_port_experiments.py` | Random Forest с `Destination Port` и без него; разбиение PortScan по непересекающимся наборам портов; число совпадающих векторов между выборками |
 | `10_summarize_ports.py` | сводные таблицы по результатам `09_port_experiments.py` (`ports_summary.csv`) |
 | `run_port_experiments.sh` | запуск всех экспериментов с портом |
+| `scn_core.py`, `scn_selfcheck.py` | SCN (SC-III) и её самопроверка; описание — `SCN_IMPLEMENTATION.md` |
+| `11_scn_experiments.py`, `12_summarize_scn.py`, `run_scn_experiments.sh` | эксперименты с SCN и сводные таблицы; результаты — `SCN_CAP_ANALYSIS.md` |
+| `dscn_core.py`, `dscn_selfcheck.py` | DeepSCN (глубокая SCN, Wang & Li, IJCNN 2018) и её самопроверка; описание — `DSCN_IMPLEMENTATION.md` |
+| `13_dscn_experiments.py`, `14_summarize_dscn.py`, `run_dscn_experiments.sh` | эксперименты с DeepSCN, сводные таблицы и сравнение с SCN; результаты — `DSCN_RESULTS.md` |
 | `run_all.sh` | запуск всех шагов подряд |
 | `requirements.txt` | зависимости |
 | `data/processed/` | результаты прогона (большие `.parquet` и `.npz` в git не попадают), документы, таблицы `profile/` и `checks/` |
