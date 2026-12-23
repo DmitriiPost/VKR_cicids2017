@@ -83,6 +83,7 @@ python 10_summarize_ports.py --checks data/processed/checks
 | `11_scn_experiments.py`, `12_summarize_scn.py`, `run_scn_experiments.sh` | эксперименты с SCN и сводные таблицы; результаты — `SCN_CAP_ANALYSIS.md` |
 | `dscn_core.py`, `dscn_selfcheck.py` | DeepSCN (глубокая SCN, Wang & Li, IJCNN 2018) и её самопроверка; описание — `DSCN_IMPLEMENTATION.md` |
 | `13_dscn_experiments.py`, `14_summarize_dscn.py`, `run_dscn_experiments.sh` | эксперименты с DeepSCN, сводные таблицы и сравнение с SCN; результаты — `DSCN_RESULTS.md` |
+| `15_baselines.py`, `16_compare_models.py`, `run_compare_full.sh` | Random Forest, XGBoost и MLP в условиях SCN/DeepSCN и сводная таблица пяти моделей; результаты и команды — `MODELS_COMPARISON.md` |
 | `run_all.sh` | запуск всех шагов подряд |
 | `requirements.txt` | зависимости |
 | `data/processed/` | результаты прогона (большие `.parquet` и `.npz` в git не попадают), документы, таблицы `profile/` и `checks/` |

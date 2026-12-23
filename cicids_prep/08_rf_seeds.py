@@ -36,7 +36,7 @@ def load_splits_module():
 
 def evaluate(yt, yp, names, min_support):
     labs = [k for k in range(len(names)) if (yt == k).any()]
-    p, r, f, s = precision_recall_fscore_support(yt, yp, labels=labs, zero_division=0)
+    p, r, f, s = precision_recall_fscore_support(yt, yp, labels=labs, average=None, zero_division=0)
     rows = [{"class": names[k], "n_test": int(si), "P": pi, "R": ri, "F1": fi} for k, pi, ri, fi, si in zip(labs, p, r, f, s)]
     big = [x["F1"] for x in rows if x["n_test"] >= min_support]
     rows.append({"class": "__ACCURACY__", "n_test": len(yt), "P": np.nan, "R": np.nan, "F1": accuracy_score(yt, yp)})
