@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Сравнение пяти моделей на полной выборке протокола C (см. MODELS_COMPARISON.md): те же условия, что у полного запуска
+# Сравнение шести моделей на полной выборке протокола C (см. MODELS_COMPARISON.md): те же условия, что у полного запуска
 # DeepSCN time_full_4x175sum - разбиение split_time.parquet, без ограничения на класс (--cap 0), сиды 0 1 2.
 # Пример: bash run_compare_full.sh data/processed-dedup-on "rf"
 #   $1 - папка основного прогона с --dedup-on model (clean.parquet, split_time.parquet); результаты пишутся в $1/checks
-#   $2 - шаги через пробел: smoke rf xgb mlp scn dscn summary. По умолчанию: "summary".
+#   $2 - шаги через пробел: smoke rf xgb mlp mlp2 scn dscn summary. По умолчанию: "summary".
 # Шаги моделей запускайте по одному (время обучения сравнивается, параллельные запуски его искажают).
 # Готовые результаты не перезаписываются: шаг пропускается, если csv уже есть (FORCE=1 - перезапустить).
 # SCN_SEEDS - сиды SCN (по умолчанию "1 2": сид 0 уже есть в scn_time_full.csv, сделан на той же машине).
@@ -31,6 +31,9 @@ has rf  && fresh $OUT/rf_time_full_s3.csv  && python 15_baselines.py --model rf 
 has xgb && fresh $OUT/xgb_time_full_s3.csv && python 15_baselines.py --model xgb $DATA --tag time_full_s3 --seeds $SEEDS
 # 3) MLP 256-128: до 100 эпох, остановка по macro-F1 на val (терпение 10 эпох)
 has mlp && fresh $OUT/mlp_time_full_s3.csv && python 15_baselines.py --model mlp $DATA --tag time_full_s3 --seeds $SEEDS
+# 3b) MLP-2 (подобранные гиперпараметры: веса sqrt, 512-256, батч 16384, lr 3e-4): до 60 эпох, терпение 12
+has mlp2 && fresh $OUT/mlp_time_full_s3_sqrt.csv && python 15_baselines.py --model mlp $DATA --tag time_full_s3_sqrt --seeds $SEEDS \
+    --class-weight sqrt --mlp-hidden 512 256 --mlp-batch 16384 --mlp-lr 3e-4 --mlp-alpha 1e-4 --mlp-epochs 60 --mlp-patience 12
 
 # 4) SCN: параметры scn_time_full (L_max 700, T_max 100, lambda из архива, float32, чекпойнты каждые 50 узлов); ~75 мин на сид
 SCN_TAG=time_full_s$(echo $SCN_SEEDS | tr -d ' ')
@@ -41,8 +44,8 @@ has scn && fresh $OUT/scn_$SCN_TAG.csv && python 11_scn_experiments.py $DATA --t
 has dscn && fresh $OUT/dscn_time_full_4x175sum.csv && python 13_dscn_experiments.py $DATA --tag time_full_4x175sum --seeds $SEEDS \
     --layers 175 175 175 175 --constraint sum --T-max 100 --lambdas $LAMBDAS --dtype float32 --eval-every 50
 
-# 6) сводная таблица (markdown в stdout; вставить в MODELS_COMPARISON.md, раздел 2)
+# 6) сводная таблица (markdown в stdout; вставить в MODELS_COMPARISON.md, раздел 3)
 has summary && python 16_compare_models.py --checks $OUT \
-    --runs "Random Forest=rf_time_full_s3.csv" "XGBoost=xgb_time_full_s3.csv" "MLP=mlp_time_full_s3.csv" \
+    --runs "Random Forest=rf_time_full_s3.csv" "XGBoost=xgb_time_full_s3.csv" "MLP=mlp_time_full_s3.csv" "MLP-2=mlp_time_full_s3_sqrt.csv" \
            "SCN=scn_time_full.csv+scn_$SCN_TAG.csv" "DeepSCN=dscn_time_full_4x175sum.csv"
 exit 0

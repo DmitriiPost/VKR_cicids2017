@@ -18,7 +18,8 @@ import numpy as np
 import pandas as pd
 
 DEFAULT_RUNS = ["Random Forest=rf_time_full_s3.csv", "XGBoost=xgb_time_full_s3.csv", "MLP=mlp_time_full_s3.csv",
-                "SCN=scn_time_full.csv+scn_time_full_s12.csv", "DeepSCN=dscn_time_full_4x175sum.csv"]
+                "MLP-2=mlp_time_full_s3_sqrt.csv", "SCN=scn_time_full.csv+scn_time_full_s12.csv",
+                "DeepSCN=dscn_time_full_4x175sum.csv"]
 COLS = [("val macro-F1 (≥ порога)", "val_macro_f1_at_best", 3), ("macro-F1", "test_best_macro_f1_all", 3),
         ("macro-F1 (≥ порога)", "test_best_macro_f1_ge_support", 3), ("F1 PortScan", "test_best_f1_portscan", 3),
         ("accuracy", "test_best_acc", 4), ("обучение, с", "train_time_s", 1), ("предсказание test, с", "predict_test_time_s", 1)]
